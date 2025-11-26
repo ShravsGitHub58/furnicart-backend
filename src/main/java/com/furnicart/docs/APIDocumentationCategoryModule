@@ -1,0 +1,64 @@
+✅ API #1 — Create Category
+POST /api/categories
+🔐 Authorization
+Role Required
+ADMIN
+
+📥 Request Body
+{
+  "name": "Chairs"
+}
+✅ Successful Response (201 CREATED)
+{
+  "id": 1,
+  "name": "Chairs"
+}
+❌ Validation Errors
+Condition				Message
+name missing			Category name is required
+name blank				Category name is required
+name already exists		Category already exists
+
+🧪 Test Coverage
+
+✅ Controller Unit Test includes:
+
+Status check
+Body fields
+Interaction with service
+Duplicate prevention mocked
+
+✅ API #2 — Get All Categories with Product Count
+GET /api/categories
+🔐 Authorization
+Role Required
+ADMIN, CUSTOMER
+
+✅ Successful Response (200 OK)
+[
+  {
+    "id": 1,
+    "name": "Chairs",
+    "productCount": 12
+  },
+  {
+    "id": 2,
+    "name": "Tables",
+    "productCount": 5
+  }
+]
+🧪 Test Coverage
+
+✅ Controller Unit Test verifies:
+
+HTTP status
+Response size
+Name correctness
+productCount correctness
+service method invoked exactly once
+
+## ⏳ 3. Update Category
+## ⏳ 4. Delete Category
+## ⏳ 5. Prevent delete if products exist
+## ⏳ 6. Category pagination & sorting
+## ⏳ 7. Filter products by category
